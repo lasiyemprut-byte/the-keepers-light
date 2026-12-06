@@ -376,6 +376,34 @@ export function drawDesk(ctx, state) {
     ctx.fillRect(dx, dy + 8, dw, 60);
     ctx.fillStyle = '#2a1c0e';
     ctx.fillRect(dx, dy + 62, dw, 14);
+    // What is left in the drawer once the oil is gone: a pencil, a
+    // folded tide table, and a coil of spare wick.
+    if (state.oilTaken) {
+      ctx.strokeStyle = '#c9a83c';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(dx + 18, dy + 44);
+      ctx.lineTo(dx + 62, dy + 38);
+      ctx.stroke();
+      ctx.fillStyle = '#d9c69a';
+      ctx.save();
+      ctx.translate(dx + 96, dy + 40);
+      ctx.rotate(-0.08);
+      ctx.fillRect(0, 0, 44, 26);
+      ctx.strokeStyle = '#4a6b8a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(4, 18);
+      ctx.bezierCurveTo(14, 8, 28, 20, 40, 8);
+      ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = '#8a6a3a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(dx + 152, dy + 44, 10, 0, Math.PI * 2);
+      ctx.arc(dx + 152, dy + 44, 5, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     // The oil can, sitting in the open drawer until taken.
     if (!state.oilTaken) {
       ctx.save();
