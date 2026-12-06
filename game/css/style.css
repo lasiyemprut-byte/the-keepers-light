@@ -1,0 +1,39 @@
+/* The Keeper's Light — page chrome around the game canvas. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0d0a08;
+  color: #e8dcc8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  width: min(1280px, 100vw);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1a130c;
+  cursor: default;
+  /* A soft painted frame, like an old picture. */
+  box-shadow: 0 0 0 6px #3a2c1c, 0 0 60px rgba(0, 0, 0, 0.9);
+}
+
+#hint {
+  text-align: center;
+  font-size: 14px;
+  font-style: italic;
+  color: #a89878;
+  padding: 10px 16px 18px;
+}
