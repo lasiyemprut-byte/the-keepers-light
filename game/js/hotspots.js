@@ -75,19 +75,31 @@ export class Hotspots {
   /** Draw hover glows and the floating name tag. */
   draw(ctx, t, state) {
     // A gentle pulse on every hotspot, so they read as usable even
-    // before the player hovers: the room invites clicking.
-    const pulse = 0.10 + 0.05 * Math.sin(t * 2.2);
+    // before the player hovers: the room invites clicking. Each one
+    // also carries a small pulsing sparkle at its heart.
+    const pulse = 0.22 + 0.08 * Math.sin(t * 2.2);
     for (const h of HOTSPOTS) {
       const lit = h.id === 'lamp' && state.lampLit;
       ctx.save();
       ctx.strokeStyle = lit
         ? `rgba(255, 220, 120, ${0.35 + 0.15 * Math.sin(t * 3)})`
         : `rgba(255, 220, 130, ${pulse})`;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.setLineDash([10, 8]);
       ctx.beginPath();
       ctx.arc(h.glow.x, h.glow.y, h.glow.r, 0, Math.PI * 2);
       ctx.stroke();
+      // Sparkle: a four-point star that breathes at the hotspot's heart.
+      const s = 5 + 3 * Math.sin(t * 2.2 + h.glow.x);
+      const sa = 0.45 + 0.3 * Math.sin(t * 2.2 + h.glow.x);
+      ctx.fillStyle = `rgba(255, 235, 170, ${sa})`;
+      ctx.beginPath();
+      ctx.moveTo(h.glow.x, h.glow.y - s * 2);
+      ctx.quadraticCurveTo(h.glow.x, h.glow.y, h.glow.x + s * 2, h.glow.y);
+      ctx.quadraticCurveTo(h.glow.x, h.glow.y, h.glow.x, h.glow.y + s * 2);
+      ctx.quadraticCurveTo(h.glow.x, h.glow.y, h.glow.x - s * 2, h.glow.y);
+      ctx.quadraticCurveTo(h.glow.x, h.glow.y, h.glow.x, h.glow.y - s * 2);
+      ctx.fill();
       ctx.restore();
     }
 
